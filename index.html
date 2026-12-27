@@ -105,12 +105,31 @@ button{min-height:46px}
 @keyframes portalSurge{0%{opacity:.15;transform:scale(.7)}55%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* V6: contract ignition / burning parchment visual */
+#contractGate{background:radial-gradient(ellipse at 50% 50%,#101a29 0,#03060d 56%,#000 100%);transition:background .5s ease}
+#contractGate.launching{background:#010204}
+.contract-fire{position:absolute;z-index:3;left:50%;top:50%;width:min(78vw,390px);height:min(78vw,390px);transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none;filter:blur(.5px);}
+.contract-fire i{position:absolute;bottom:0;left:50%;width:35%;height:78%;transform-origin:50% 100%;border-radius:55% 45% 48% 52%;background:linear-gradient(to top,#fff7c2 0%,#ffd34d 16%,#ff7b18 42%,#e52b08 70%,transparent 100%);filter:drop-shadow(0 0 18px #ff5b12) blur(2px);mix-blend-mode:screen;animation:flameDance .42s ease-in-out infinite alternate}
+.contract-fire i:nth-child(1){transform:translateX(-50%) rotate(-24deg) scaleY(.88)}.contract-fire i:nth-child(2){transform:translateX(-50%) rotate(18deg) scaleY(1.12);animation-delay:-.2s}.contract-fire i:nth-child(3){transform:translateX(-50%) rotate(0) scaleY(1.28);width:29%;animation-delay:-.1s}.contract-fire i:nth-child(4){transform:translateX(-50%) rotate(-42deg) scaleY(.68);animation-delay:-.32s}.contract-fire i:nth-child(5){transform:translateX(-50%) rotate(39deg) scaleY(.76);animation-delay:-.14s}
+#contractGate.launching .contract-fire{animation:fireIgnite 2.5s cubic-bezier(.15,.7,.2,1) forwards}
+.contract-embers{position:absolute;z-index:4;inset:0;opacity:0;pointer-events:none;background-image:radial-gradient(circle,#ffd66b 0 1px,transparent 2px),radial-gradient(circle,#ff6b22 0 1.5px,transparent 2.5px),radial-gradient(circle,#fff0b0 0 1px,transparent 2px);background-size:47px 59px,73px 83px,101px 67px;background-position:0 0,20px 30px,50px 10px}
+#contractGate.launching .contract-embers{animation:emberLift 2.9s ease-out forwards}
+#contractGate.launching .contract-title,#contractGate.launching .contract-copy,#contractGate.launching .contract-kicker,#contractGate.launching .contract-small{animation:paperBurn 1.8s ease-in forwards}
+@keyframes flameDance{to{border-radius:42% 58% 60% 40%;filter:drop-shadow(0 0 30px #ff9a19) blur(4px);transform:translateX(-50%) skewX(8deg) scaleY(1.18)}}
+@keyframes fireIgnite{0%{opacity:0;transform:translate(-50%,-45%) scale(.12)}18%{opacity:1}55%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:.0;transform:translate(-50%,-58%) scale(2.15)}}
+@keyframes emberLift{0%{opacity:0;background-position:0 0,20px 30px,50px 10px}22%{opacity:.9}100%{opacity:0;background-position:-30px -360px,100px -440px,10px -520px}}
+@keyframes paperBurn{0%{opacity:1;filter:brightness(1)}45%{opacity:.85;filter:brightness(2) sepia(1)}100%{opacity:0;filter:brightness(4) sepia(1) blur(8px);transform:scale(.88)}}
+#contractGate.launching:before{border-color:#ff9a3a99;box-shadow:0 0 45px #ff5a1688,inset 0 0 55px #ff6a1822,0 0 0 28px #ff8a1718}
+#contractGate.launching .contract-seal{border-color:#ffc36a;box-shadow:0 0 65px #ff5a16,inset 0 0 35px #ff9a3322}
+/* Low-volume original ambient pad during profile setup; not the linked commercial track. */
+
 </style>
 </head>
 <body>
 <div id="introGate"><div class="introContent"><div class="introMark">UNKNOWN ENTITY DETECTED</div><div class="introTitle">THE SYSTEM</div><div class="introPulse"></div><p class="introLine" id="introText">Verbindung wird hergestellt …</p><button id="introStart" onclick="beginAwakening()" style="display:none;margin-top:18px">VERBINDUNG HERSTELLEN</button></div></div>
 <div id="awakeningResult"><div class="resultInner"><div class="eyebrow">SYSTEM INITIALIZATION COMPLETE</div><div class="resultRank">E</div><h1 style="letter-spacing:4px">AWAKENED</h1><p id="resultName" class="muted"></p><p style="font-size:12px;line-height:1.7">Deine Ausgangsdaten wurden registriert.<br>Dein Rang ist nicht dein Ziel. Er ist dein Startpunkt.</p><button onclick="closeAwakeningResult()">SYSTEM BETRETEN</button></div></div>
-<div id="contractGate"><div class="contract-inner"><div class="contract-kicker">FINAL AUTHORIZATION // PLAYER AGREEMENT</div><div class="contract-seal"><span>✦</span></div><div class="contract-title">SYSTEM<br>CONTRACT</div><p class="contract-copy">Deine Daten wurden erfasst.<br>Dein Weg wurde vorbereitet.<br><br>Das System kann dich prüfen und führen.<br>Aber es kann nicht für dich trainieren.<br><b>Dein Fortschritt gehört dir. Deine Verantwortung auch.</b></p><button class="contract-button" onclick="acceptSystemContract()">VERTRAG ANNEHMEN</button><div class="contract-small">PERSÖNLICHE SELBSTVERPFLICHTUNG · JEDERZEIT NEU BEWERTBAR</div></div></div>
+<div id="contractGate"><div class="contract-fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="contract-embers" aria-hidden="true"></div><div class="contract-inner"><div class="contract-kicker">FINAL AUTHORIZATION // PLAYER AGREEMENT</div><div class="contract-seal"><span>✦</span></div><div class="contract-title">SYSTEM<br>CONTRACT</div><p class="contract-copy">Deine Daten wurden erfasst.<br>Dein Weg wurde vorbereitet.<br><br>Das System kann dich prüfen und führen.<br>Aber es kann nicht für dich trainieren.<br><b>Dein Fortschritt gehört dir. Deine Verantwortung auch.</b></p><button class="contract-button" onclick="acceptSystemContract()">VERTRAG ANNEHMEN</button><div class="contract-small">PERSÖNLICHE SELBSTVERPFLICHTUNG · JEDERZEIT NEU BEWERTBAR</div></div></div>
 <div class="contract-shock" id="contractShock"></div><div class="contract-flash" id="contractFlash"></div>
 
 <header><div><div class="brand">THE SYSTEM</div><div class="subbrand">REAL LIFE LEVELING PROTOCOL</div></div><div class="tag" id="headerRank">RANK E</div></header>
@@ -332,6 +351,19 @@ acceptSystemContract=function(){
  setTimeout(()=>{data.onboarded=true;save();gate.style.display='none';gate.classList.remove('launching');document.getElementById('contractShock').classList.remove('go');document.getElementById('contractFlash').classList.remove('go');document.body.classList.remove('contract-impact');document.getElementById('resultName').textContent=(data.name||'PLAYER 001').toUpperCase();document.getElementById('awakeningResult').style.display='flex';cinematicSound('reveal')},3600)
 };
 
+// V6 ambient bed: original synthesized atmosphere while profile data is entered.
+let onboardingAmbience=[];
+function startOnboardingAmbience(){
+ if(!soundEnabled||onboardingAmbience.length)return;
+ try{const c=audioReady();if(!c)return;const now=c.currentTime;
+ [55,82.41,110,164.81].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=i===0?'sine':'triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=260+i*90;g.gain.value=[.035,.012,.009,.004][i];o.connect(lp);lp.connect(g);g.connect(c.destination);o.start();onboardingAmbience.push({o,g})});
+ }catch(e){}
+}
+function stopOnboardingAmbience(){onboardingAmbience.forEach(({o,g})=>{try{g.gain.setTargetAtTime(.0001,cinematicCtx.currentTime,.45);o.stop(cinematicCtx.currentTime+2)}catch(e){}});onboardingAmbience=[]}
+const oldBeginAwakening=beginAwakening;
+beginAwakening=function(){oldBeginAwakening();startOnboardingAmbience()};
+const oldObNext=obNext;
+obNext=function(){const wasLast=obIndex===4;if(wasLast){stopOnboardingAmbience()}oldObNext()};
 if(!data.onboarded){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('onboarding').classList.remove('active');document.getElementById('introGate').style.display='flex';document.querySelector('nav').style.display='none';document.getElementById('introText').textContent='Verbindung wird hergestellt. Spielerprofil erforderlich.';document.getElementById('introStart').style.display='inline-block'}else{document.getElementById('introGate').style.display='none'}
 render();
 </script>

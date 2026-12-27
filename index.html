@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="THE SYSTEM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>THE SYSTEM</title>
+<style>
+:root{--bg:#050b15;--panel:#0b1728;--panel2:#0e2036;--line:#1d4162;--blue:#43b9ff;--cyan:#8ce7ff;--muted:#91a9c1;--white:#edf7ff;--gold:#e7c77b;--green:#73e0b0}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -10%,#12345a 0,#071321 40%,#030811 100%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:94px}
+header{padding:calc(env(safe-area-inset-top) + 18px) 20px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #16314b;background:#06101ddd;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{font-size:13px;letter-spacing:4px;color:var(--cyan);font-weight:800}.subbrand{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+main{max-width:680px;margin:auto;padding:16px}
+.screen{display:none}.screen.active{display:block}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+.hero{border:1px solid #24517a;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#102b49,#081525 65%);position:relative;padding:20px;margin-bottom:14px;box-shadow:0 12px 40px #0008}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #3c9fe633;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 22px #3c9fe611,0 0 0 46px #3c9fe609}
+.hero h1{font-size:28px;letter-spacing:2px;margin:8px 0 4px}.muted{color:var(--muted)}.rankline{display:flex;gap:12px;align-items:center;margin-top:18px}
+.rank{font-size:34px;color:var(--cyan);font-weight:900;text-shadow:0 0 20px #43b9ff66}.level{font-size:12px;letter-spacing:2px;color:var(--gold)}
+.progress{height:8px;background:#1a2c40;border-radius:99px;overflow:hidden;margin:12px 0 5px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#2389df,#8ce7ff);box-shadow:0 0 14px #43b9ff;transition:width .3s}
+.xptext{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.card{background:linear-gradient(150deg,#0d1d30,#091321);border:1px solid #183753;border-radius:16px;padding:14px}
+.statname{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}.statval{font-size:23px;font-weight:800;margin-top:6px;color:var(--white)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:14px;letter-spacing:2px;margin:0}.tag{font-size:10px;color:var(--cyan);border:1px solid #28618c;padding:5px 8px;border-radius:99px}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#0a1828;border:1px solid #1a3854;border-radius:14px;margin-bottom:8px}
+.mission input{appearance:none;width:22px;height:22px;border:1px solid #4d7899;border-radius:6px;background:#07111d;flex:none;margin:0}
+.mission input:checked{background:#2b9ee8;border-color:#7edcff;position:relative}.mission input:checked:after{content:"✓";display:block;text-align:center;color:#03111e;font-weight:900;line-height:20px}
+.mission strong{font-size:13px;display:block}.mission small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}.xp{margin-left:auto;color:var(--gold);font-size:11px;white-space:nowrap}
+.notice{border-left:2px solid var(--blue);background:#0b1c2d;padding:12px 14px;color:#b9d4e9;font-size:12px;line-height:1.5;border-radius:0 10px 10px 0;margin:12px 0}
+button,.btn{border:1px solid #2c6794;background:linear-gradient(120deg,#12395b,#0d2741);color:#eaf8ff;padding:12px 14px;border-radius:12px;font-weight:700;font-size:12px;letter-spacing:.5px;cursor:pointer}
+button:active{transform:scale(.98)}button.secondary{background:#0a1726;border-color:#25415a;color:#a9c2d8}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+input[type=text],input[type=number],select{width:100%;background:#071321;border:1px solid #24445f;color:var(--white);padding:12px;border-radius:10px;font-size:14px;margin-top:7px}
+label.field{display:block;color:var(--muted);font-size:11px;margin:12px 0}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 8px);display:flex;justify-content:space-around;background:#06101df2;border-top:1px solid #17334d;backdrop-filter:blur(18px);z-index:8}
+nav button{background:transparent;border:0;color:#7895ae;padding:8px 5px;font-size:10px;letter-spacing:1px;flex:1}
+nav button.active{color:var(--cyan);text-shadow:0 0 12px #43b9ff}
+.big{font-size:30px;font-weight:900;color:var(--cyan)}
+hr{border:0;border-top:1px solid #1b3852;margin:16px 0}
+footer{text-align:center;color:#58738d;font-size:9px;letter-spacing:2px;padding:24px}
+@media(min-width:600px){main{padding-top:24px}.hero{padding:28px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">THE SYSTEM</div><div class="subbrand">REAL LIFE LEVELING PROTOCOL</div></div><div class="tag" id="headerRank">RANK E</div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div class="eyebrow">PLAYER STATUS // AWAKENING</div>
+  <h1 id="playerName">PLAYER 001</h1>
+  <div class="muted" style="font-size:12px">Deine Entwicklung beginnt jetzt.</div>
+  <div class="rankline"><div class="rank" id="rankBig">E</div><div><div class="level" id="levelText">LEVEL 1</div><div class="muted" style="font-size:11px;margin-top:5px" id="rankTitle">UNAWAKENED</div></div></div>
+  <div class="progress"><span id="xpBar" style="width:0%"></span></div>
+  <div class="xptext"><span id="xpText">0 / 300 XP</span><span id="xpPercent">0%</span></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="statname">Strength</div><div class="statval" id="sStrength">1</div></div>
+  <div class="card"><div class="statname">Discipline</div><div class="statval" id="sDiscipline">1</div></div>
+  <div class="card"><div class="statname">Appearance</div><div class="statval" id="sAppearance">1</div></div>
+  <div class="card"><div class="statname">Mentality</div><div class="statval" id="sMentality">1</div></div>
+  <div class="card"><div class="statname">Inner Peace</div><div class="statval" id="sPeace">1</div></div>
+  <div class="card"><div class="statname">Consistency</div><div class="statval" id="sConsistency">1</div></div>
+ </div>
+ <div class="sectionhead"><h2>DAILY MISSIONS</h2><span class="tag" id="missionCount">0 / 5 COMPLETE</span></div>
+ <div id="missionList"></div>
+ <div class="notice"><b>SYSTEM MESSAGE</b><br>Du bist am Anfang. Keine Abkürzungen. Sammle echte Wiederholungen, baue Gewohnheiten auf und verdiene dir jeden Fortschritt.</div>
+ <button class="secondary" style="width:100%" onclick="resetDay()">Tagesmissionen zurücksetzen</button>
+</section>
+<section id="training" class="screen">
+ <div class="eyebrow">TRAINING MODULE</div><h1 style="font-size:25px;letter-spacing:2px">HUNTER TRAINING</h1>
+ <div class="hero"><div class="eyebrow">CURRENT CONDITION</div><div class="big">BEGINNER</div><p class="muted" style="font-size:12px;line-height:1.6">Dein Trainingsplan wird schrittweise aufgebaut. Starte kontrolliert und steigere dich nur, wenn Technik und Erholung stimmen.</p></div>
+ <div class="card"><div class="sectionhead" style="margin-top:0"><h2>STARTER CHALLENGE</h2><span class="tag">RANK E</span></div>
+ <p style="font-size:13px;line-height:1.6">Vor deinem ersten individuellen Trainingsplan müssen wir mögliche Schmerzen und dein verfügbares Equipment berücksichtigen.</p>
+ <div class="notice">Noch kein Maximaltest. Kein Training durch stechenden Schmerz. Qualität vor Wiederholungszahl.</div>
+ <label class="field">Aktuelle Beschwerden / Verletzungen<input id="injury" type="text" placeholder="z. B. keine, Fuß, Knie, Schulter …"></label>
+ <label class="field">Equipment zuhause<select id="equipment"><option value="none">Nur Körpergewicht</option><option value="bands">Widerstandsbänder</option><option value="dumbbells">Kurzhanteln</option><option value="bar">Klimmzugstange</option><option value="mixed">Mehrere davon</option></select></label>
+ <button onclick="saveTraining()">TRAININGSSTATUS SPEICHERN</button></div>
+ <div class="card" style="margin-top:10px"><div class="eyebrow">SYSTEM PROTOCOL</div><p class="muted" style="font-size:12px;line-height:1.6">Deine Startwerte werden nicht durch ein einzelnes Workout bestimmt. Rangaufstiege brauchen langfristige Konstanz und passende Leistungsnachweise.</p></div>
+</section>
+<section id="profile" class="screen">
+ <div class="eyebrow">PLAYER RECORD</div><h1 style="font-size:25px;letter-spacing:2px">PLAYER PROFILE</h1>
+ <div class="card">
+  <label class="field">Dein Spielername<input id="nameInput" type="text" maxlength="24" placeholder="PLAYER 001"></label>
+  <label class="field">Geburtsjahr (optional)<input id="birthInput" type="number" placeholder="optional"></label>
+  <button onclick="saveProfile()">PROFIL SPEICHERN</button>
+  <hr><div class="sectionhead"><h2>ACCOUNT DATA</h2></div>
+  <p class="muted" style="font-size:12px">Gesamt-XP <b id="totalXp">0</b></p>
+  <p class="muted" style="font-size:12px">Abgeschlossene Missionen <b id="totalMissions">0</b></p>
+  <p class="muted" style="font-size:12px">Aktueller Rang <b id="profileRank">E</b></p>
+ </div>
+ <div class="notice">Deine Daten werden zunächst lokal in diesem Browser gespeichert. Lösche Safari-Websitedaten nicht, wenn du deinen Fortschritt behalten willst. Ein Gerätewechsel oder Browserwechsel synchronisiert ihn nicht automatisch.</div>
+ <button class="secondary" style="width:100%" onclick="exportData()">FORTSCHRITT EXPORTIEREN</button>
+ <button class="secondary" style="width:100%;margin-top:8px" onclick="importData()">BACKUP IMPORTIEREN</button>
+ <button class="secondary" style="width:100%;margin-top:8px" onclick="wipeData()">ALLE DATEN LÖSCHEN</button>
+ <input id="importFile" type="file" accept="application/json" style="display:none" onchange="handleImport(event)">
+</section>
+<footer>THE SYSTEM // VERSION 1.0 // YOUR REAL LIFE STARTS NOW</footer>
+</main>
+<nav>
+ <button class="active" data-tab="home" onclick="showTab('home',this)">◈<br>STATUS</button>
+ <button data-tab="training" onclick="showTab('training',this)">⚔<br>TRAINING</button>
+ <button data-tab="profile" onclick="showTab('profile',this)">◎<br>PROFILE</button>
+</nav>
+<script>
+const KEY='the-system-save-v1';
+const baseMissions=[
+ {id:'water',name:'Wasser bewusst trinken',desc:'Über den Tag verteilt trinken. Passe die Menge an Durst, Aktivität und Bedingungen an.',xp:10,stat:'discipline'},
+ {id:'move',name:'Bewegung einbauen',desc:'Ein Spaziergang oder lockere Alltagsbewegung – ohne dich zu überfordern.',xp:15,stat:'strength'},
+ {id:'skin',name:'Pflege-Routine',desc:'Deine einfache, verträgliche Hautpflege durchführen.',xp:10,stat:'appearance'},
+ {id:'food',name:'Bewusste Ernährung',desc:'Eine ausgewogene Mahlzeit mit einer Proteinquelle und Gemüse einplanen.',xp:15,stat:'appearance'},
+ {id:'mind',name:'10 Minuten Ruhe',desc:'Ohne Handy durchatmen, reflektieren oder ruhig spazieren.',xp:10,stat:'peace'}
+];
+function today(){return new Date().toLocaleDateString('en-CA')}
+function fresh(){return {name:'PLAYER 001',rank:'E',level:1,xp:0,totalXp:0,stats:{strength:1,discipline:1,appearance:1,mentality:1,peace:1,consistency:1},done:{},day:today(),totalMissions:0,injury:'',equipment:'none',birth:''}}
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function levelNeed(){return 300+(data.level-1)*150}
+function render(){
+ if(data.day!==today()){data.day=today();data.done={};save()}
+ document.getElementById('playerName').textContent=data.name||'PLAYER 001';
+ document.getElementById('rankBig').textContent=data.rank;document.getElementById('headerRank').textContent='RANK '+data.rank;
+ document.getElementById('levelText').textContent='LEVEL '+data.level;
+ document.getElementById('rankTitle').textContent=data.level<5?'UNAWAKENED':data.level<10?'EARLY AWAKENING':'RISING HUNTER';
+ let need=levelNeed(),pct=Math.min(100,data.xp/need*100);
+ document.getElementById('xpBar').style.width=pct+'%';document.getElementById('xpText').textContent=data.xp+' / '+need+' XP';document.getElementById('xpPercent').textContent=Math.floor(pct)+'%';
+ const keys={strength:'sStrength',discipline:'sDiscipline',appearance:'sAppearance',mentality:'sMentality',peace:'sPeace',consistency:'sConsistency'};
+ for(let k in keys)document.getElementById(keys[k]).textContent=data.stats[k];
+ const list=document.getElementById('missionList');list.innerHTML='';
+ let count=0;
+ baseMissions.forEach(m=>{let checked=!!data.done[m.id];if(checked)count++;
+ let div=document.createElement('label');div.className='mission';
+ let input=document.createElement('input');input.type='checkbox';input.checked=checked;input.addEventListener('change',()=>toggle(m.id,input.checked));
+ let body=document.createElement('span');body.style.flex='1';let strong=document.createElement('strong');strong.textContent=m.name;let small=document.createElement('small');small.textContent=m.desc;body.append(strong,small);
+ let xp=document.createElement('span');xp.className='xp';xp.textContent='+'+m.xp+' XP';div.append(input,body,xp);list.append(div)});
+ document.getElementById('missionCount').textContent=count+' / '+baseMissions.length+' COMPLETE';
+ document.getElementById('totalXp').textContent=data.totalXp;document.getElementById('totalMissions').textContent=data.totalMissions;document.getElementById('profileRank').textContent=data.rank;
+ document.getElementById('nameInput').value=data.name||'';document.getElementById('birthInput').value=data.birth||'';
+ document.getElementById('injury').value=data.injury||'';document.getElementById('equipment').value=data.equipment||'none';
+}
+function toggle(id,on){let m=baseMissions.find(x=>x.id===id);if(!m)return;
+ if(on&&!data.done[id]){data.done[id]=true;data.xp+=m.xp;data.totalXp+=m.xp;data.totalMissions++;data.stats[m.stat]=Math.min(99,data.stats[m.stat]+1);data.stats.consistency=Math.min(99,data.stats.consistency+1);while(data.xp>=levelNeed()){data.xp-=levelNeed();data.level++;}}
+ else if(!on&&data.done[id]){delete data.done[id];data.xp=Math.max(0,data.xp-m.xp);data.totalXp=Math.max(0,data.totalXp-m.xp);data.totalMissions=Math.max(0,data.totalMissions-1);data.stats[m.stat]=Math.max(1,data.stats[m.stat]-1);data.stats.consistency=Math.max(1,data.stats.consistency-1)}
+ save();render()}
+function resetDay(){if(!confirm('Tagesmissionen zurücksetzen? Bereits verdiente XP bleiben erhalten.'))return;data.done={};data.day=today();save();render()}
+function saveProfile(){data.name=document.getElementById('nameInput').value.trim()||'PLAYER 001';data.birth=document.getElementById('birthInput').value;save();render();alert('Profil gespeichert.')}
+function saveTraining(){data.injury=document.getElementById('injury').value.trim();data.equipment=document.getElementById('equipment').value;save();alert('Trainingsstatus gespeichert. Der nächste Trainingsplan kann darauf abgestimmt werden.')}
+function showTab(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='the-system-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(){document.getElementById('importFile').click()}
+function handleImport(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.stats||!x.level)throw 0;data=x;save();render();alert('Backup importiert.')}catch(err){alert('Datei konnte nicht importiert werden.')}};r.readAsText(f)}
+function wipeData(){if(!confirm('Wirklich alle gespeicherten Daten löschen?'))return;localStorage.removeItem(KEY);data=fresh();render()}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>

@@ -49,9 +49,22 @@ footer{text-align:center;color:#58738d;font-size:9px;letter-spacing:2px;padding:
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background:linear-gradient(90deg,transparent 49.8%,#1d6b9b22 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#1d6b9b18 50%,transparent 50.2%);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 20%,black,transparent 78%)}
 body:after{content:"";position:fixed;inset:12px;pointer-events:none;z-index:4;border:1px solid #45baff18;border-radius:18px;clip-path:polygon(0 0,16% 0,16% 1px,1px 1px,1px 16%,0 16%,0 0,100% 0,100% 16%,calc(100% - 1px) 16%,calc(100% - 1px) 1px,84% 1px,84% 0,100% 0,100% 100%,84% 100%,84% calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 84%,100% 84%,100% 100%,0 100%,0 84%,1px 84%,1px calc(100% - 1px),16% calc(100% - 1px),16% 100%,0 100%)}
 #onboarding .field{margin:14px 0}.choice{display:flex;gap:8px;margin-top:8px}.choice button{flex:1}.choice button.selected{border-color:#8ce7ff;box-shadow:0 0 18px #43b9ff33;background:#123d60}.avatar-preview{height:135px;border:1px solid #24517a;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#17436a,#081525 70%);display:flex;align-items:center;justify-content:center;margin:12px 0;font-size:70px;filter:drop-shadow(0 0 15px #43b9ff66)}.fx-flash{animation:sysFlash .55s ease-out}@keyframes sysFlash{0%{box-shadow:inset 0 0 80px #8ce7ff99}100%{box-shadow:inset 0 0 0 transparent}}
+
+/* VERSION 3 // AWAKENING & REWARD PROTOCOL */
+#introGate{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 45%,#102e50 0,#050b15 48%,#01040a 100%);display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;overflow:hidden}
+#introGate:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #5ccaff55;border-radius:50%;box-shadow:0 0 35px #168bdb33,inset 0 0 45px #168bdb22;animation:pulseRing 4s ease-in-out infinite}
+#introGate:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49.8%,#53bfff12 50%,transparent 50.2%);background-size:100% 5px;pointer-events:none;opacity:.5}
+.introContent{position:relative;z-index:1;max-width:420px}.introMark{font-size:11px;letter-spacing:5px;color:#8ce7ff}.introTitle{font-size:34px;letter-spacing:5px;font-weight:900;margin:24px 0 12px;text-shadow:0 0 28px #43b9ff88}.introLine{color:#b4cde1;font-size:13px;line-height:1.9;min-height:72px}.introPulse{height:2px;width:0;margin:20px auto;background:#8ce7ff;box-shadow:0 0 18px #43b9ff;animation:scanIn 2.2s ease forwards}@keyframes pulseRing{50%{transform:scale(1.12);opacity:.55}}@keyframes scanIn{to{width:85%}}
+.sys-dialogue{border:1px solid #28618c;background:linear-gradient(135deg,#102943dd,#071321f2);border-radius:13px;padding:13px 14px;margin:12px 0 16px;box-shadow:0 0 24px #168bdb12}.sys-dialogue b{display:block;color:#8ce7ff;font-size:9px;letter-spacing:2px;margin-bottom:7px}.sys-dialogue p{font-size:12px;line-height:1.65;color:#d4e6f4;margin:0}
+.reward-card{border:1px solid #254b6b;background:linear-gradient(145deg,#10253b,#081321);border-radius:15px;padding:15px;margin-bottom:10px}.reward-card.locked{opacity:.78}.reward-grade{font-size:9px;letter-spacing:2px;font-weight:900}.reward-card h3{margin:7px 0;font-size:14px}.reward-card p{color:var(--muted);font-size:11px;line-height:1.5;margin:0}.reward-symbol{font-size:26px;float:right;filter:drop-shadow(0 0 10px #43b9ff66)}
+#awakeningResult{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at center,#16416b 0,#06101d 48%,#01040a 100%);display:none;align-items:center;justify-content:center;text-align:center;padding:28px}.resultInner{max-width:400px;animation:resultRise 1.1s ease both}@keyframes resultRise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}.resultRank{font-size:76px;font-weight:950;color:#8ce7ff;text-shadow:0 0 35px #43b9ff;line-height:1.1}
+
 </style>
 </head>
 <body>
+<div id="introGate"><div class="introContent"><div class="introMark">UNKNOWN ENTITY DETECTED</div><div class="introTitle">THE SYSTEM</div><div class="introPulse"></div><p class="introLine" id="introText">Verbindung wird hergestellt …</p><button id="introStart" onclick="beginAwakening()" style="display:none;margin-top:18px">VERBINDUNG HERSTELLEN</button></div></div>
+<div id="awakeningResult"><div class="resultInner"><div class="eyebrow">SYSTEM INITIALIZATION COMPLETE</div><div class="resultRank">E</div><h1 style="letter-spacing:4px">AWAKENED</h1><p id="resultName" class="muted"></p><p style="font-size:12px;line-height:1.7">Deine Ausgangsdaten wurden registriert.<br>Dein Rang ist nicht dein Ziel. Er ist dein Startpunkt.</p><button onclick="closeAwakeningResult()">SYSTEM BETRETEN</button></div></div>
+
 <header><div><div class="brand">THE SYSTEM</div><div class="subbrand">REAL LIFE LEVELING PROTOCOL</div></div><div class="tag" id="headerRank">RANK E</div></header>
 <main>
 
@@ -102,16 +115,32 @@ body:after{content:"";position:fixed;inset:12px;pointer-events:none;z-index:4;bo
   <p class="muted" style="font-size:12px">Aktueller Rang <b id="profileRank">E</b></p>
  </div>
  <div class="notice">Deine Daten werden zunächst lokal in diesem Browser gespeichert. Lösche Safari-Websitedaten nicht, wenn du deinen Fortschritt behalten willst. Ein Gerätewechsel oder Browserwechsel synchronisiert ihn nicht automatisch.</div>
+ <button class="secondary" style="width:100%;margin-bottom:8px" onclick="replayAwakening()">AWAKENING ERNEUT ERLEBEN</button>
  <button class="secondary" style="width:100%" onclick="toggleSound()">SOUND: <span id="soundLabel">AN</span></button><button class="secondary" style="width:100%;margin-top:8px" onclick="exportData()">FORTSCHRITT EXPORTIEREN</button>
  <button class="secondary" style="width:100%;margin-top:8px" onclick="importData()">BACKUP IMPORTIEREN</button>
  <button class="secondary" style="width:100%;margin-top:8px" onclick="wipeData()">ALLE DATEN LÖSCHEN</button>
  <input id="importFile" type="file" accept="application/json" style="display:none" onchange="handleImport(event)">
 </section>
-<footer>THE SYSTEM // VERSION 2.0 // YOUR REAL LIFE STARTS NOW</footer>
+
+<section id="rewards" class="screen">
+ <div class="eyebrow">REWARD PROTOCOL // LONG-TERM PROGRESSION</div><h1 style="font-size:25px;letter-spacing:2px">REWARD VAULT</h1>
+ <div class="hero"><div class="eyebrow">SYSTEM RULE</div><h2 style="font-size:20px;letter-spacing:1px">NO WORK. NO REWARD.</h2><p class="muted" style="font-size:12px;line-height:1.7">Große Belohnungen sind selten. XP allein schaltet keine Rangstufe und keine Charakter-Evolution frei. Leistung muss nachgewiesen werden.</p></div>
+ <div class="sectionhead"><h2>RARITY CLASS</h2><span class="tag">SLOW PROGRESSION</span></div>
+ <div class="reward-card"><span class="reward-symbol">◇</span><div class="reward-grade" style="color:#a6a6a6">COMMON</div><h3>System Fragments</h3><p>Kleine Meilensteine und grundlegende Profil-Auszeichnungen.</p></div>
+ <div class="reward-card"><span class="reward-symbol">✧</span><div class="reward-grade" style="color:#42a5f5">RARE</div><h3>Blue Aura // Stage I</h3><p>Freischaltung nach einer mehrwöchigen, bestätigten Leistungsphase.</p></div>
+ <div class="reward-card locked"><span class="reward-symbol">✦</span><div class="reward-grade" style="color:#b69cff">EPIC</div><h3>Hunter Evolution</h3><p>Eine sichtbare Charakter- und Interface-Entwicklung. Noch gesperrt.</p></div>
+ <div class="reward-card locked"><span class="reward-symbol">♛</span><div class="reward-grade" style="color:#e7c77b">LEGENDARY</div><h3>Iron Body // Title</h3><p>Eine seltene Auszeichnung für langfristige Leistungsentwicklung.</p></div>
+ <div class="reward-card locked"><span class="reward-symbol">✹</span><div class="reward-grade" style="color:#f08bb0">MYTHIC</div><h3>Awakened Form</h3><p>Ein außergewöhnliches Langzeitziel. Nicht durch XP kaufbar.</p></div>
+ <div class="sectionhead"><h2>REAL LIFE REWARD</h2><span class="tag">PLAYER DEFINED</span></div>
+ <div class="card"><p class="muted" style="font-size:12px;line-height:1.6">Lege ein echtes Geschenk fest, das du dir nach einer selbst gewählten, überprüfbaren Herausforderung gönnen möchtest.</p><label class="field">Dein Wunschreward<input id="wishReward" type="text" maxlength="70" placeholder="z. B. neue Kleidung, Friseurbesuch …"></label><label class="field">Welche Leistung musst du dafür erbringen?<input id="wishGoal" type="text" maxlength="120" placeholder="z. B. 4 Wochen Trainingsplan konsequent erfüllen"></label><button onclick="saveWishReward()">REWARD REGISTRIEREN</button><p id="wishStatus" class="muted" style="font-size:11px;margin-top:10px"></p></div>
+</section>
+
+<footer>THE SYSTEM // VERSION 3.0 // YOUR REAL LIFE STARTS NOW</footer>
 </main>
 <nav>
  <button class="active" data-tab="home" onclick="showTab('home',this)">◈<br>STATUS</button>
  <button data-tab="training" onclick="showTab('training',this)">⚔<br>TRAINING</button>
+ <button data-tab="rewards" onclick="showTab('rewards',this)">✧<br>REWARDS</button>
  <button data-tab="profile" onclick="showTab('profile',this)">◎<br>PROFILE</button>
 </nav>
 <script>
@@ -124,7 +153,7 @@ const baseMissions=[
  {id:'mind',name:'10 Minuten Ruhe',desc:'Ohne Handy durchatmen, reflektieren oder ruhig spazieren.',xp:10,stat:'peace'}
 ];
 function today(){return new Date().toLocaleDateString('en-CA')}
-function fresh(){return {name:'PLAYER 001',rank:'E',level:1,xp:0,totalXp:0,stats:{strength:1,discipline:1,appearance:1,mentality:1,peace:1,consistency:1},done:{},day:today(),totalMissions:0,injury:'',equipment:'none',birth:''}}
+function fresh(){return {name:'PLAYER 001',rank:'E',level:1,xp:0,totalXp:0,stats:{strength:1,discipline:1,appearance:1,mentality:1,peace:1,consistency:1},done:{},day:today(),totalMissions:0,injury:'',equipment:'none',birth:'',wishReward:'',wishGoal:''}}
 let data;
 try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
@@ -150,6 +179,7 @@ function render(){
  document.getElementById('totalXp').textContent=data.totalXp;document.getElementById('totalMissions').textContent=data.totalMissions;document.getElementById('profileRank').textContent=data.rank;
  document.getElementById('nameInput').value=data.name||'';document.getElementById('birthInput').value=data.birth||'';
  document.getElementById('injury').value=data.injury||'';document.getElementById('equipment').value=data.equipment||'none';
+ if(document.getElementById('wishReward'))document.getElementById('wishReward').value=data.wishReward||'';if(document.getElementById('wishGoal'))document.getElementById('wishGoal').value=data.wishGoal||'';if(document.getElementById('wishStatus'))document.getElementById('wishStatus').textContent=data.wishReward?'Registriert: '+data.wishReward:'Noch kein persönlicher Reward registriert.';
 }
 function toggle(id,on){let m=baseMissions.find(x=>x.id===id);if(!m)return;
  if(on&&!data.done[id]){data.done[id]=true;data.xp+=m.xp;data.totalXp+=m.xp;data.totalMissions++;data.stats[m.stat]=Math.min(99,data.stats[m.stat]+1);data.stats.consistency=Math.min(99,data.stats.consistency+1);while(data.xp>=levelNeed()){data.xp-=levelNeed();data.level++;}}
@@ -163,6 +193,16 @@ function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'app
 function importData(){document.getElementById('importFile').click()}
 function handleImport(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.stats||!x.level)throw 0;data=x;save();render();alert('Backup importiert.')}catch(err){alert('Datei konnte nicht importiert werden.')}};r.readAsText(f)}
 function wipeData(){if(!confirm('Wirklich alle gespeicherten Daten löschen?'))return;localStorage.removeItem(KEY);data=fresh();render()}
+
+function saveWishReward(){data.wishReward=document.getElementById('wishReward').value.trim();data.wishGoal=document.getElementById('wishGoal').value.trim();save();render();sound('tap')}
+function beginAwakening(){ob.name=data.name||'';ob.age=data.age||'';ob.gender=data.gender||'male';ob.height=data.height||'';ob.weight=data.weight||'';ob.injuries=data.injury||'';ob.equipment=data.equipment||'none';ob.experience=data.experience||'beginner';ob.goal=data.goal||'fitness';sound('level');document.getElementById('introGate').style.display='none';document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('onboarding').classList.add('active');document.querySelector('nav').style.display='none';obRender()}
+function obNext(){if(obIndex<4){obNextBase();return}if(!obCollect())return;document.getElementById('obNext').disabled=true;document.getElementById('obNext').textContent='INITIALIZING…';sound('level');setTimeout(()=>{obNextBase();document.getElementById('resultName').textContent=(data.name||'PLAYER 001').toUpperCase();document.getElementById('awakeningResult').style.display='flex';document.getElementById('obNext').disabled=false},850)}
+function closeAwakeningResult(){document.getElementById('awakeningResult').style.display='none';document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('home').classList.add('active');document.querySelector('nav').style.display='flex';document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelector('nav button[data-tab="home"]').classList.add('active');sound('level')}
+function replayAwakening(){obIndex=0;document.getElementById('introText').textContent='Spielerdaten erkannt. Das Awakening-Protokoll wird erneut gestartet.';document.getElementById('introStart').style.display='inline-block';document.getElementById('introGate').style.display='flex';document.querySelector('nav').style.display='none'}
+// Richer, layered system tones; browser audio starts only after a user gesture.
+const basicSound=sound;
+sound=function(kind){if(!soundEnabled)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let ctx=new C();let seq=kind==='level'?[110,220,330,440,660,880]:[330,495];seq.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type=i%2?'triangle':'sine';o.frequency.setValueAtTime(f,ctx.currentTime+i*.12);g.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(kind==='level'?.055:.025,ctx.currentTime+i*.12+.035);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.34);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+i*.12+.36)});setTimeout(()=>ctx.close(),1500)}catch(e){}}
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 const ob={name:'',gender:'male',age:'',height:'',weight:'',injuries:'',equipment:'none',experience:'beginner',goal:'fitness'};let obIndex=0;
@@ -174,13 +214,15 @@ if(obIndex===2)h=`<div class="eyebrow">03 // BODY DATA</div><h2>Deine Ausgangswe
 if(obIndex===3)h=`<div class="eyebrow">04 // CONDITION</div><h2>Was müssen wir beachten?</h2><label class="field">Schmerzen, Verletzungen oder Einschränkungen<input id="obInjuries" type="text" placeholder="Wenn nichts: keine" value="${esc(ob.injuries)}"></label><label class="field">Trainingserfahrung<select id="obExperience"><option value="beginner">Anfänger / Wiedereinstieg</option><option value="some">Etwas Erfahrung</option><option value="advanced">Fortgeschritten</option></select></label><label class="field">Equipment zuhause<select id="obEquipment"><option value="none">Nur Körpergewicht</option><option value="bands">Widerstandsbänder</option><option value="dumbbells">Kurzhanteln</option><option value="bar">Klimmzugstange</option><option value="mixed">Mehrere davon</option></select></label>`;
 if(obIndex===4)h=`<div class="eyebrow">05 // YOUR MISSION</div><h2>Dein Hauptziel</h2><label class="field">Wähle dein Ziel<select id="obGoal"><option value="fitness">Allgemein fitter werden</option><option value="fatloss">Fett reduzieren</option><option value="muscle">Muskeln aufbauen</option><option value="strength">Stärker werden</option><option value="mobility">Beweglichkeit & Ausdauer</option></select></label><div class="avatar-preview">${ob.gender==='female'?'♙':'♟'}</div><p class="muted" style="font-size:12px">Dein Startpunkt ist festgelegt. Dein Charakter und die Systemoberfläche entwickeln sich mit deinem echten Fortschritt.</p>`;
 c.innerHTML=h;if(obIndex===3){document.getElementById('obExperience').value=ob.experience;document.getElementById('obEquipment').value=ob.equipment}if(obIndex===4)document.getElementById('obGoal').value=ob.goal;document.getElementById('obNext').textContent=obIndex===4?'AWAKENING STARTEN':'WEITER'}
+const originalObRender=obRender;
+obRender=function(){originalObRender();let messages=["Identität ist der erste Datensatz. Gib einen Namen an, unter dem deine Entwicklung geführt wird.","Das System erstellt eine passende Charakterdarstellung. Deine Leistung – nicht diese Auswahl – bestimmt deinen Fortschritt.","Ausgangswerte werden erfasst. Gewicht und Größe allein sagen nicht, wie fit du bist.","Das System benötigt deine Einschränkungen und deine Erfahrung. Schmerzen werden nicht als Schwäche gewertet.","Definiere dein Hauptziel. Das System wird dich daran messen, was du tatsächlich tust."];let box=document.createElement('div');box.className='sys-dialogue';box.innerHTML='<b>THE SYSTEM // DIRECTIVE</b><p>'+messages[obIndex]+'</p>';document.getElementById('obCard').prepend(box)};
 function obCollect(){let v=id=>document.getElementById(id)?.value?.trim()||'';if(obIndex===0){ob.name=v('obName');ob.age=v('obAge');if(!ob.age||+ob.age<16){alert('Bitte gib dein Alter an (mindestens 16).');return false}}if(obIndex===2){ob.height=v('obHeight');ob.weight=v('obWeight');if(!ob.height||!ob.weight||+ob.height<120||+ob.height>230||+ob.weight<30||+ob.weight>300){alert('Bitte prüfe Größe und Gewicht.');return false}}if(obIndex===3){ob.injuries=v('obInjuries');ob.experience=v('obExperience');ob.equipment=v('obEquipment')}if(obIndex===4)ob.goal=v('obGoal');return true}
-function obNext(){if(!obCollect())return;sound('tap');if(obIndex<4){obIndex++;obRender();return}Object.assign(data,{name:ob.name||'PLAYER 001',age:ob.age,gender:ob.gender,height:+ob.height,weight:+ob.weight,injury:ob.injuries||'Keine angegeben',equipment:ob.equipment,experience:ob.experience,goal:ob.goal,onboarded:true});data.bmi=+(data.weight/Math.pow(data.height/100,2)).toFixed(1);save();document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('home').classList.add('active');document.querySelector('nav').style.display='flex';document.querySelector('nav button[data-tab="home"]').classList.add('active');document.body.classList.add('fx-flash');sound('level');render();setTimeout(()=>document.body.classList.remove('fx-flash'),650)}
+function obNextBase(){if(!obCollect())return;sound('tap');if(obIndex<4){obIndex++;obRender();return}Object.assign(data,{name:ob.name||'PLAYER 001',age:ob.age,gender:ob.gender,height:+ob.height,weight:+ob.weight,injury:ob.injuries||'Keine angegeben',equipment:ob.equipment,experience:ob.experience,goal:ob.goal,onboarded:true});data.bmi=+(data.weight/Math.pow(data.height/100,2)).toFixed(1);save();document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('home').classList.add('active');document.querySelector('nav').style.display='flex';document.querySelector('nav button[data-tab="home"]').classList.add('active');document.body.classList.add('fx-flash');sound('level');render();setTimeout(()=>document.body.classList.remove('fx-flash'),650)}
 function obPrev(){if(obIndex){obIndex--;obRender();sound('tap')}}
 let soundEnabled=localStorage.getItem('the-system-sound')!=='off';function sound(kind){if(!soundEnabled)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let ctx=new C(),fs=kind==='level'?[440,660,880]:[440];fs.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.04,ctx.currentTime+i*.09+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.09+.16);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.09);o.stop(ctx.currentTime+i*.09+.18)});setTimeout(()=>ctx.close(),800)}catch(e){}}
 function toggleSound(){soundEnabled=!soundEnabled;localStorage.setItem('the-system-sound',soundEnabled?'on':'off');document.getElementById('soundLabel').textContent=soundEnabled?'AN':'AUS';if(soundEnabled)sound('tap')}
 
-if(!data.onboarded){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('onboarding').classList.add('active');document.querySelector('nav').style.display='none';obRender()}
+if(!data.onboarded){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('onboarding').classList.remove('active');document.getElementById('introGate').style.display='flex';document.querySelector('nav').style.display='none';document.getElementById('introText').textContent='Verbindung wird hergestellt. Spielerprofil erforderlich.';document.getElementById('introStart').style.display='inline-block'}else{document.getElementById('introGate').style.display='none'}
 render();
 </script>
 </body></html>

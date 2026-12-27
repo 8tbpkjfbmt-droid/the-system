@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071426">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -68,6 +68,42 @@ body:after{content:"";position:fixed;inset:12px;pointer-events:none;z-index:4;bo
 #contractGate.launching .contract-inner{animation:contractLaunch .65s ease-in forwards}#contractGate.launching:before{animation:sealBurst .9s ease-in forwards}
 @keyframes contractOrbit{to{transform:rotate(360deg)}}@keyframes contractReveal{from{opacity:0;transform:translateY(25px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes sealPulse{50%{transform:scale(1.06);box-shadow:0 0 55px #168bdbbb,inset 0 0 42px #168bdb66}}@keyframes buttonPulse{50%{box-shadow:0 0 42px #168bdb99,inset 0 0 25px #6bd4ff44}}@keyframes contractFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}@keyframes shockwave{0%{opacity:0;transform:scale(.05)}20%{opacity:1}100%{opacity:0;transform:scale(2.8)}}@keyframes contractLaunch{to{opacity:0;transform:scale(1.35);filter:blur(12px)}}@keyframes sealBurst{to{transform:scale(2.2);opacity:0}}
 .question-enter{animation:questionEnter .48s ease both}@keyframes questionEnter{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+
+/* V5 // IMMERSIVE APP SHELL + CINEMATIC AWAKENING */
+html{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
+body{height:100%;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;padding:0;display:flex;flex-direction:column;position:fixed;inset:0;width:100%;}
+header{flex:none;position:relative;top:auto;padding-top:calc(env(safe-area-inset-top) + 10px)}
+main{width:100%;max-width:680px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(env(safe-area-inset-bottom) + 20px)}
+nav{position:relative;left:auto;right:auto;bottom:auto;flex:none;padding-bottom:calc(env(safe-area-inset-bottom) + 7px)}
+input,select,textarea,button{font-size:16px;touch-action:manipulation}
+input[type=text],input[type=number],select{font-size:16px;min-height:48px}
+button{min-height:46px}
+#onboarding{min-height:100%;display:none;flex-direction:column;justify-content:center;gap:12px;padding:4px 0}
+#onboarding.active{display:flex}
+#onboarding .hero{margin:0;padding:17px 18px}
+#onboarding .hero h1{font-size:25px}
+#onboarding .card{min-height:210px;display:flex;flex-direction:column;justify-content:center;padding:18px}
+#onboarding .row{margin-top:0!important}
+#onboarding .field{margin:10px 0}
+#onboarding .sys-dialogue{animation:dialogueBloom .8s cubic-bezier(.16,1,.3,1) both;border-color:#45baff77;box-shadow:0 0 32px #168bdb2a,inset 0 0 24px #168bdb12}
+#onboarding .sys-dialogue p{font-size:13px}
+.question-enter{animation:questionEnter .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes questionEnter{0%{opacity:0;transform:translateY(18px) scale(.97);filter:blur(7px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes dialogueBloom{0%{opacity:0;transform:translateY(14px);box-shadow:0 0 0 #168bdb00}100%{opacity:1;transform:none;box-shadow:0 0 32px #168bdb2a}}
+#introGate,#contractGate,#awakeningResult{padding-top:calc(env(safe-area-inset-top) + 24px);padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+#introGate .introContent{animation:gateReveal 1.8s cubic-bezier(.16,1,.3,1) both}
+@keyframes gateReveal{0%{opacity:0;transform:scale(.88);filter:blur(12px)}65%{opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+#contractGate.launching{animation:contractRumble .16s linear 5}
+@keyframes contractRumble{0%,100%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+#contractGate.launching .contract-seal{animation:sealDetonate 1.25s cubic-bezier(.12,.8,.2,1) forwards}
+@keyframes sealDetonate{0%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1.3);filter:brightness(2.5)}100%{transform:scale(5);opacity:0;filter:brightness(4)}}
+#contractGate.launching .contract-button{animation:buttonVanish .55s ease forwards}
+@keyframes buttonVanish{to{opacity:0;transform:scale(.7);filter:blur(8px)}}
+#contractGate.launching .contract-copy{opacity:0;transition:opacity .2s}
+#contractGate.launching:after{animation:portalSurge 1.35s ease-out forwards}
+@keyframes portalSurge{0%{opacity:.15;transform:scale(.7)}55%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
 </head>
@@ -147,7 +183,7 @@ body:after{content:"";position:fixed;inset:12px;pointer-events:none;z-index:4;bo
  <div class="card"><p class="muted" style="font-size:12px;line-height:1.6">Lege ein echtes Geschenk fest, das du dir nach einer selbst gewählten, überprüfbaren Herausforderung gönnen möchtest.</p><label class="field">Dein Wunschreward<input id="wishReward" type="text" maxlength="70" placeholder="z. B. neue Kleidung, Friseurbesuch …"></label><label class="field">Welche Leistung musst du dafür erbringen?<input id="wishGoal" type="text" maxlength="120" placeholder="z. B. 4 Wochen Trainingsplan konsequent erfüllen"></label><button onclick="saveWishReward()">REWARD REGISTRIEREN</button><p id="wishStatus" class="muted" style="font-size:11px;margin-top:10px"></p></div>
 </section>
 
-<footer>THE SYSTEM // VERSION 3.0 // YOUR REAL LIFE STARTS NOW</footer>
+<footer>THE SYSTEM // VERSION 5.0 // YOUR REAL LIFE STARTS NOW</footer>
 </main>
 <nav>
  <button class="active" data-tab="home" onclick="showTab('home',this)">◈<br>STATUS</button>
@@ -237,12 +273,64 @@ if(obIndex===3)h=`<div class="eyebrow">04 // CONDITION</div><h2>Was müssen wir 
 if(obIndex===4)h=`<div class="eyebrow">05 // YOUR MISSION</div><h2>Dein Hauptziel</h2><label class="field">Wähle dein Ziel<select id="obGoal"><option value="fitness">Allgemein fitter werden</option><option value="fatloss">Fett reduzieren</option><option value="muscle">Muskeln aufbauen</option><option value="strength">Stärker werden</option><option value="mobility">Beweglichkeit & Ausdauer</option></select></label><div class="avatar-preview">${ob.gender==='female'?'♙':'♟'}</div><p class="muted" style="font-size:12px">Dein Startpunkt ist festgelegt. Dein Charakter und die Systemoberfläche entwickeln sich mit deinem echten Fortschritt.</p>`;
 c.innerHTML=h;if(obIndex===3){document.getElementById('obExperience').value=ob.experience;document.getElementById('obEquipment').value=ob.equipment}if(obIndex===4)document.getElementById('obGoal').value=ob.goal;document.getElementById('obNext').textContent=obIndex===4?'AWAKENING STARTEN':'WEITER'}
 const originalObRender=obRender;
-obRender=function(){originalObRender();let messages=["Identität ist der erste Datensatz. Gib einen Namen an, unter dem deine Entwicklung geführt wird.","Das System erstellt eine passende Charakterdarstellung. Deine Leistung – nicht diese Auswahl – bestimmt deinen Fortschritt.","Ausgangswerte werden erfasst. Gewicht und Größe allein sagen nicht, wie fit du bist.","Das System benötigt deine Einschränkungen und deine Erfahrung. Schmerzen werden nicht als Schwäche gewertet.","Definiere dein Hauptziel. Das System wird dich daran messen, was du tatsächlich tust."];let box=document.createElement('div');box.className='sys-dialogue question-enter';box.innerHTML='<b>THE SYSTEM // DIRECTIVE</b><p>'+messages[obIndex]+'</p>';document.getElementById('obCard').prepend(box);sound('scan')};
+obRender=function(){
+ originalObRender();
+ let messages=[
+ 'Identität wird registriert. Nenne den Spieler, dessen Entscheidungen ab heute zählen.',
+ 'Avatar-Signatur wird vorbereitet. Dein Aussehen ist kein Urteil. Deine Entwicklung wird durch Leistung sichtbar.',
+ 'Körperdaten werden synchronisiert. Dies ist dein Startpunkt – keine Bewertung und keine Ausrede.',
+ 'Risiko- und Erfahrungsprofil erforderlich. Das System passt Prüfungen an deinen tatsächlichen Zustand an.',
+ 'Wähle deine Mission. Das System wird deinen Fortschritt an deinen Handlungen messen – nicht an deinen Versprechen.'
+ ];
+ let box=document.createElement('div');box.className='sys-dialogue question-enter';
+ box.innerHTML='<b>THE SYSTEM // DIRECTIVE 0'+(obIndex+1)+'</b><p>'+messages[obIndex]+'</p>';
+ document.getElementById('obCard').prepend(box);
+ document.getElementById('onboarding').scrollTop=0;
+ cinematicSound('question');
+};
 function obCollect(){let v=id=>document.getElementById(id)?.value?.trim()||'';if(obIndex===0){ob.name=v('obName');ob.age=v('obAge');if(!ob.age||+ob.age<16){alert('Bitte gib dein Alter an (mindestens 16).');return false}}if(obIndex===2){ob.height=v('obHeight');ob.weight=v('obWeight');if(!ob.height||!ob.weight||+ob.height<120||+ob.height>230||+ob.weight<30||+ob.weight>300){alert('Bitte prüfe Größe und Gewicht.');return false}}if(obIndex===3){ob.injuries=v('obInjuries');ob.experience=v('obExperience');ob.equipment=v('obEquipment')}if(obIndex===4)ob.goal=v('obGoal');return true}
 function obNextBase(){if(!obCollect())return;sound('tap');if(obIndex<4){obIndex++;obRender();return}Object.assign(data,{name:ob.name||'PLAYER 001',age:ob.age,gender:ob.gender,height:+ob.height,weight:+ob.weight,injury:ob.injuries||'Keine angegeben',equipment:ob.equipment,experience:ob.experience,goal:ob.goal,onboarded:true});data.bmi=+(data.weight/Math.pow(data.height/100,2)).toFixed(1);save();document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('home').classList.add('active');document.querySelector('nav').style.display='flex';document.querySelector('nav button[data-tab="home"]').classList.add('active');document.body.classList.add('fx-flash');sound('level');render();setTimeout(()=>document.body.classList.remove('fx-flash'),650)}
 function obPrev(){if(obIndex){obIndex--;obRender();sound('tap')}}
 let soundEnabled=localStorage.getItem('the-system-sound')!=='off';function sound(kind){if(!soundEnabled)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let ctx=new C(),fs=kind==='level'?[440,660,880]:[440];fs.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.04,ctx.currentTime+i*.09+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.09+.16);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.09);o.stop(ctx.currentTime+i*.09+.18)});setTimeout(()=>ctx.close(),800)}catch(e){}}
 function toggleSound(){soundEnabled=!soundEnabled;localStorage.setItem('the-system-sound',soundEnabled?'on':'off');document.getElementById('soundLabel').textContent=soundEnabled?'AN':'AUS';if(soundEnabled)sound('tap')}
+
+
+// V5 CINEMATIC AUDIO ENGINE: original synthesized score/effects; audio starts after a user gesture.
+let cinematicCtx=null, cinematicMaster=null, ambientNodes=[];
+function audioReady(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!cinematicCtx){cinematicCtx=new AC();cinematicMaster=cinematicCtx.createGain();cinematicMaster.gain.value=.78;cinematicMaster.connect(cinematicCtx.destination)}if(cinematicCtx.state==='suspended')cinematicCtx.resume();return cinematicCtx}
+function cinematicSound(kind){if(!soundEnabled)return;try{
+ const c=audioReady();if(!c)return;const t=c.currentTime;
+ const out=cinematicMaster;
+ const note=(f,delay,dur,vol,wave='sine',end=null)=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;o.type=wave;o.frequency.setValueAtTime(f,t+delay);if(end)o.frequency.exponentialRampToValueAtTime(Math.max(18,end),t+delay+dur);g.gain.setValueAtTime(.0001,t+delay);g.gain.exponentialRampToValueAtTime(vol,t+delay+.08);g.gain.exponentialRampToValueAtTime(.0001,t+delay+dur);o.connect(lp);lp.connect(g);g.connect(out);o.start(t+delay);o.stop(t+delay+dur+.05)};
+ const noise=(delay,dur,vol,cut=160)=>{const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=cut;g.gain.setValueAtTime(.0001,t+delay);g.gain.exponentialRampToValueAtTime(vol,t+delay+.025);g.gain.exponentialRampToValueAtTime(.0001,t+delay+dur);src.connect(f);f.connect(g);g.connect(out);src.start(t+delay);src.stop(t+delay+dur)};
+ if(kind==='question'){
+   note(82,0,1.35,.105,'sine',54);note(164,.02,1.1,.035,'triangle',110);note(620,.15,.35,.022,'sine',420);note(880,.3,.28,.012,'sine',660);noise(.02,.65,.025,700);
+ } else if(kind==='contract'){
+   // Long original cinematic impact: sub-bass, rising tension, metallic harmonic swell and impact tail.
+   note(42,0,3.8,.34,'sawtooth',24);note(55,.02,3.2,.25,'sine',29);note(82,.12,2.7,.12,'triangle',41);
+   note(110,.35,3.4,.09,'sawtooth',220);note(220,.65,2.8,.055,'triangle',440);note(330,.8,2.7,.045,'sawtooth',660);
+   [196,247,294,392,494,587,784].forEach((f,i)=>note(f,1.0+i*.16,3.6,.027,'triangle',f*1.12));
+   noise(0,1.8,.16,220);noise(1.25,2.8,.075,1200);note(36,1.2,3.5,.28,'sine',22);
+   // A slow pulsing cinematic drone, deliberately original and synthesized.
+   [55,82.4,110,164.8].forEach((f,i)=>note(f,2.0+i*.08,5.2,.045,'sine',f*.98));
+ } else if(kind==='reveal'){
+   note(41,0,2.4,.22,'sine',27);noise(0,.9,.09,500);[110,165,220,330,440,660,880].forEach((f,i)=>note(f,.22+i*.14,2.2,.045,'triangle',f*1.04));
+ } else if(kind==='scan'){
+   note(48,0,.8,.09,'sine',34);note(440,.05,.35,.026,'triangle',700);note(660,.25,.5,.018,'sine',990);noise(.1,.55,.018,1800);
+ } else if(kind==='tap'){
+   note(280,0,.13,.018,'sine',420);note(560,.035,.15,.012,'triangle',700);
+ } else {note(55,0,1.3,.12,'sine',33);[220,330,440,660].forEach((f,i)=>note(f,.2+i*.12,.9,.04,'triangle',f*1.08))}
+ }catch(e){try{sound(kind==='contract'?'contract':kind==='reveal'?'level':'scan')}catch(_){}}
+}
+// Override all onboarding/contract sound cues with the cinematic engine.
+sound=function(kind){cinematicSound(kind)};
+// Longer transition into the system after the contract is accepted.
+const previousAcceptContract=acceptSystemContract;
+acceptSystemContract=function(){
+ const gate=document.getElementById('contractGate');gate.classList.add('launching');cinematicSound('contract');
+ document.getElementById('contractShock').classList.add('go');document.getElementById('contractFlash').classList.add('go');document.body.classList.add('contract-impact');
+ setTimeout(()=>{data.onboarded=true;save();gate.style.display='none';gate.classList.remove('launching');document.getElementById('contractShock').classList.remove('go');document.getElementById('contractFlash').classList.remove('go');document.body.classList.remove('contract-impact');document.getElementById('resultName').textContent=(data.name||'PLAYER 001').toUpperCase();document.getElementById('awakeningResult').style.display='flex';cinematicSound('reveal')},3600)
+};
 
 if(!data.onboarded){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('onboarding').classList.remove('active');document.getElementById('introGate').style.display='flex';document.querySelector('nav').style.display='none';document.getElementById('introText').textContent='Verbindung wird hergestellt. Spielerprofil erforderlich.';document.getElementById('introStart').style.display='inline-block'}else{document.getElementById('introGate').style.display='none'}
 render();

@@ -1,9 +1,1 @@
-{
-  "name": "THE SYSTEM – Real Life Leveling",
-  "short_name": "THE SYSTEM",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#050b15",
-  "theme_color": "#071426",
-  "description": "Dein persönliches Real-Life-Leveling-System."
-}
+{"name":"THE SYSTEM – Real Life Leveling","short_name":"THE SYSTEM","start_url":"./","display":"standalone","background_color":"#050b15","theme_color":"#071426","description":"Dein persönliches Real-Life-Leveling-System."}
